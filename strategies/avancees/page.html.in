@@ -1,0 +1,65 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fat Fingers | 18 modèles et le duo 80/20</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16344d;background:#f0f4f6;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102c45;color:white;padding:36px 0;border-top:6px solid #66dbb8}
+.wrap,main{max-width:1180px;padding:0 20px;margin:auto}h1,h2{line-height:1.13;letter-spacing:-.03em;margin:10px 0 16px}
+h1{font-size:clamp(31px,4vw,47px)}header p{max-width:850px;color:#d4e5ef}
+small{font-size:12px;letter-spacing:.12em;font-weight:700;color:#0b756c;text-transform:uppercase}header small{color:#7eeac8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.grid div{border-top:1px solid #496983;padding-top:12px;font-size:15px}
+.grid strong{display:block;font-size:27px;color:#9be6d2}section{background:white;border-radius:15px;padding:clamp(15px,3vw,30px);margin:20px auto}
+button,select{background:white;border:1px solid #bdcdd6;border-radius:8px;padding:9px 13px;color:#154564;font:inherit;cursor:pointer}
+button.on{color:white;background:#066f69;border-color:#066f69}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #e6ecf1}
+th{background:#193850;color:white;font-weight:600}th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:#eff7ff}tr.pick{background:#daf5ec;font-weight:650}
+.scroll{overflow:auto}.note{border-left:4px solid #068776;background:#edf9f7;padding:15px 19px}
+.muted,footer{font-size:14px;color:#53687d}a{color:#00675e;font-weight:650}footer{margin:20px 0 40px}
+#heat td{border:2px solid white;text-align:center;padding:7px}#heat td:first-child{text-align:left}#heat tr.pick td:first-child{color:#00675e}
+summary{cursor:pointer;color:#00675e;font-weight:700;margin:10px 0}
+</style></head>
+<body><header><div class="wrap"><small>Fat Fingers · Practice S01 · Étude complémentaire</small>
+<h1>Volatilité et changements de régime</h1>
+<p>Neuf nouvelles variantes, neuf modèles précédents et le duo 80/20. S17 mérite un essai prospectif. Il améliore le Sharpe récent du duo de 0,15, mais cet écart reste incertain.</p>
+<div class="grid"><div>Meilleure médiane globale<strong>S06 · 6,99</strong>Vote adaptatif</div>
+<div>Meilleure médiane des nouveautés<strong>S13 · 6,86</strong>Partage fixe</div>
+<div>Meilleure moyenne récente<strong>S15 et S17 · 3,01</strong>Trois blocs de 170 jours</div>
+<div>Dernier bloc de S17<strong>+3,83 %</strong>98 trades · repli maximal de 0,40 %</div></div></div></header>
+<main><section><small>01 · Choix de stratégie</small><h2>Pourquoi tester S17 face au duo ?</h2>
+<p>S17 combine les cibles de stocks et de retour robuste du duo, puis réduit le nombre de lots en période volatile. Un filtre vérifie si deux anciens effets liés aux annonces ont repris. Quand ils restent inactifs, S17 et S15 prennent les mêmes positions.</p>
+<div class="scroll"><table><thead><tr><th>Sur les trois derniers blocs</th><th>Sharpe moyen</th><th>Stress</th><th>Frais moyens</th><th>Repli maximal</th></tr></thead>
+<tbody><tr><td>S00 · Bot initial</td><td>2,66</td><td>1,85</td><td>3 635 USD</td><td>0,87 %</td></tr>
+<tr><td>Duo 80/20</td><td>2,86</td><td>2,09</td><td>3 242 USD</td><td>0,87 %</td></tr>
+<tr class="pick"><td>S17 · Filtre et volatilité</td><td>3,01</td><td>2,26</td><td>2 603 USD</td><td>0,68 %</td></tr></tbody></table></div>
+<p class="note"><b>Le gain récent vient du dimensionnement.</b> Le filtre de régime ne change aucune cible sur les trois derniers blocs. Il explique en revanche l’écart historique entre S15 et S17. Exemple en 2025 simulé, sur le bloc de janvier à août, S17 rapporte 1,81 % contre 2,83 % pour le duo.</p></section>
+<section><small>02 · Comparatif</small><h2>Changer le critère de classement</h2>
+<nav id="sort"><button data-k="median">Médiane globale</button><button data-k="recent">Récent</button><button data-k="stress">Stress</button><button data-k="last">Dernier bloc</button><button data-k="dd">Repli minimal</button></nav>
+<div class="scroll"><table><thead><tr><th>Modèle</th><th>Médiane</th><th>Récent</th><th>Stress</th><th>Dernier</th><th>Repli max.</th><th>Trades min.</th><th>Pertes / 239</th></tr></thead><tbody id="rank"></tbody></table></div>
+<p class="muted">Sharpe brut calculé sur les 2 040 rendements horaires de chaque bloc, heures sans exposition comprises. Médiane sur huit blocs. Moyenne récente sur les trois derniers, stress sur ces mêmes périodes avec frais doublés et une bougie de retard. Repli et minimum des trades sur les huit blocs normaux. Hors classement si moins de huit trades sur un bloc ou stress moyen non positif. Les 239 départs hebdomadaires se recouvrent.</p></section>
+<section><small>03 · Persistance</small><h2>Quand les performances changent-elles ?</h2>
+<p>Chaque colonne correspond au mois de départ d’un bloc. Le vert foncé indique un Sharpe plus fort et le rouge un Sharpe négatif. Les effets du jeudi et vendredi qui dominent les cinq premiers blocs s’atténuent à partir de 2025.</p>
+<div class="scroll"><table id="heat"></table></div></section>
+<section><small>04 · Vérifications</small><h2>Ce qu’un nouveau test doit confirmer</h2>
+<p>Les 4 000 rééchantillonnages de semaines donnent un intervalle empirique de −0,28 à +0,59 pour la différence de Sharpe moyen récent entre S17 et le duo. Il contient zéro et ne corrige pas la sélection parmi les variantes. Aucune période n’est restée totalement inconnue pendant la conception.</p>
+<p>Sur 27 réglages voisins de S17, le Sharpe récent varie de 2,38 à 3,14. La taille des positions a plus d’effet que les seuils de régime. Le réglage initial est conservé. Aucune perte sur 239 fenêtres historiques pour S17 ne garantit un résultat futur.</p>
+<p>Le rejeu séquentiel contrôle les décisions de S15 et S17 sur 1 360 ouvertures et les 16 320 valorisations horaires de S17. Les calculs utilisent des historiques locaux. La connexion, la latence réelle et les ordres d’un coéquipier restent à vérifier séparément.</p>
+<details><summary>Lire les neuf méthodes</summary><div id="info"></div></details>
+<p><a href="README.md">Protocole et études consultées</a> · <a href="resultats/comparatif_global.csv">Classement CSV</a> · <a href="s17_garde/flux.py">Code séquentiel S17</a> · <a href="../Comparatif.html">Premier comparateur</a></p></section>
+<footer>Données historiques synthétiques du Practice S01 · Recherche locale sans ordre · Fat Fingers</footer></main>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(2).replace('.',','),name=k=>k==='duo'?data.names[k]:k.toUpperCase()+' · '+data.names[k];
+function show(key){
+ const sorted=[...data.rows].sort((a,b)=>b.eligible-a.eligible+(b.eligible===a.eligible?((key==='dd'?1:-1)*(a[key]-b[key])||b.median-a.median):0));
+ el('rank').innerHTML=sorted.map(r=>'<tr class="'+(r.model==='s17'?'pick':'')+'"><td>'+name(r.model)+(r.eligible?'':' (exclu)')+'</td>'+[fmt(r.median),fmt(r.recent),fmt(r.stress),fmt(r.last),fmt(r.dd)+' %',r.mintrades,r.losses].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ const dates=Object.keys(data.heat.s00);
+ el('heat').innerHTML='<thead><tr><th>Sharpe</th>'+dates.map(d=>'<th>'+d.slice(0,7)+'</th>').join('')+'</tr></thead><tbody>'+sorted.map(r=>'<tr class="'+(r.model==='s17'?'pick':'')+'"><td>'+name(r.model)+'</td>'+dates.map(d=>{
+ const v=data.heat[r.model][d],color=v<0?'#ffdcd3':v<2?'#edf6f4':v<4?'#bcebdc':v<6?'#5ac5ab':v<8?'#087966':'#104756';
+ return '<td style="background:'+color+';color:'+(v>=6?'white':'#15334c')+'">'+fmt(v)+'</td>'}).join('')+'</tr>').join('')+'</tbody>';
+ document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===key))
+}
+el('info').innerHTML=Object.entries(data.descs).map(([k,t])=>'<p><b>'+name(k)+'</b> — '+t+'</p>').join('');
+el('sort').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};show('median');
+</script></body></html>

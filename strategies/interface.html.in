@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fat Fingers • Comparatif du Practice S01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d46;background:#edf2f5;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102a43;color:white;padding:36px 0 32px;border-top:6px solid #5de1b6}
+main,.wrap{max-width:1120px;padding:0 20px;margin:auto}section{margin:22px 0;background:#fff;border-radius:16px;padding:clamp(16px,3vw,32px)}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.15;margin:10px 0 16px}h1{font-size:clamp(32px,4vw,48px)}
+h2{font-size:26px}header p{max-width:830px;color:#d9ebf5}small{font-size:12px;letter-spacing:.13em;color:#007367;text-transform:uppercase;font-weight:750}header small{color:#7ce6ce}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}.grid div{padding:10px 0;border-top:1px solid #c0d0dc}
+header .grid div{border-color:#46637d}b.metric{font-size:27px;display:block}header .grid span{color:#b4d7e9}a{color:#016d61;font-weight:650}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:15px 0}
+label{font-weight:600;font-size:14px}select,button{padding:9px 13px;border:1px solid #bccbd6;border-radius:8px;color:#113751;background:white;font:inherit;cursor:pointer}
+select{max-width:100%;margin-top:5px;display:block}button{padding:4px 8px;color:#006253;font-weight:700}
+.scroll{overflow:auto}table{border-collapse:collapse;min-width:100%;white-space:nowrap;font-size:14px}
+th,td{text-align:right;padding:9px;border-bottom:1px solid #e4ecf1}th{background:#163450;color:#fff;font-weight:600}
+th:first-child,td:first-child{text-align:left}tr.active{background:#dcf6ef}tbody tr:hover{background:#e8f4fa}
+.bad{color:#b33d2b}.muted,footer{color:#526a80;font-size:14px}.note{border-left:4px solid #088870;background:#ecf8f6;padding:14px 18px}
+#chart{width:100%;display:block;min-width:620px}input{accent-color:#007d6c;width:100%}footer{margin:24px 0 36px}
+@media print{section{break-inside:avoid}select{border:none}*{print-color-adjust:exact}th,td{font-size:10px;padding:4px}}
+</style></head>
+<body><header><div class="wrap"><small>Fat Fingers &nbsp; / &nbsp; Practice S01 &nbsp; / &nbsp; Recherche locale</small>
+<h1>Quel signal mérite sa place dans le bot ?</h1>
+<p>Le vote adaptatif domine sur l’historique complet. Sur les trois périodes les plus proches du Practice, le bot initial conserve le meilleur Sharpe moyen des neuf modèles seuls.</p>
+<div class="grid"><div><span>Médiane sur 8 blocs</span><b class="metric">S06 · 6,99</b>Vote adaptatif</div>
+<div><span>Moyenne récente</span><b class="metric">S00 · 2,66</b>Hybride initiale</div>
+<div><span>Dernier bloc seul</span><b class="metric">S07 · 3,82</b>Risque résiduel</div>
+<div><span>Meilleur duo récent admissible</span><b class="metric">80 / 20 · 2,86</b>S00 et S01, exploratoire</div></div></div></header>
+<main><section><small>01 &nbsp; Comparaison</small><h2>Neuf modèles, mêmes contraintes</h2>
+<p>Chaque simulation repart de 1 M USD. Les positions vont de −3 à +2 lots, avec un plafond de 20 % du capital à chaque décision. Les performances incluent le coût de 2,5 points de base par côté. Chaque bloc contient 170 séances et 2 040 rendements horaires, périodes sans position incluses.</p>
+<div class="controls"><label>Classer par<select id="sort"><option value="median">Sharpe médian</option><option value="recent">Sharpe récent</option><option value="stress">Sharpe sous stress</option><option value="last">Dernier Sharpe</option><option value="worst_dd">Plus faible repli</option><option value="rolling_negative">Moins de pertes</option></select></label>
+<span class="muted">Choisir un nom pour afficher sa fiche et ses huit résultats.</span></div>
+<div class="scroll"><table><thead><tr><th>Stratégie</th><th>Médiane</th><th>Récent</th><th>Stress</th><th>Dernier</th><th>Repli max.</th><th>Trades min.</th><th>Pertes / 239</th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p class="muted">La médiane porte sur huit blocs sans chevauchement. Le récent est la moyenne des trois derniers. Le stress double les frais et retarde les ordres d’une bougie sur ces trois blocs. Les lignes exclues du classement principal sont placées à la fin si le stress est négatif ou nul ou si un bloc normal compte moins de huit trades. Repli maximal sur les huit blocs normaux. Les 239 départs hebdomadaires se chevauchent.</p></section>
+<section id="focus"><small>02 &nbsp; Lecture du modèle</small><h2 id="title"></h2><p id="how"></p>
+<div class="scroll"><svg viewBox="0 0 960 296" id="chart" role="img" aria-label="Sharpe par bloc et comparaison au bot initial"></svg></div>
+<div class="grid" id="fields"></div><p id="limit" class="note"></p>
+<details><summary>Détails par bloc</summary><div class="scroll"><table>
+<thead><tr><th>Début</th><th>Fin</th><th>Sharpe</th><th>Gain net</th><th>Repli max.</th><th>Trades</th><th>Gagnants</th><th>Frais USD</th></tr></thead><tbody id="detail"></tbody></table></div></details><p id="links"></p></section>
+<section><small>03 &nbsp; Assemblage des signaux</small><h2>Comparer deux stratégies avant de passer un ordre</h2>
+<p>Les poids s’appliquent aux cibles en lots. Le moteur arrondit une seule cible nette et recalcule les frais et les positions. Ce scénario suppose un programme commun. Deux bots distincts qui se neutralisent paieraient chacun leurs frais.</p>
+<div class="controls"><label>Modèle A<select id="a"></select></label><label>Modèle B<select id="b"></select></label><b id="ratio"></b></div>
+<input aria-label="Proportion du premier modèle" id="weight" type="range" min="0" max="100" step="10" value="80">
+<div id="mix" class="grid"></div><p id="pairnote" class="note"></p>
+<p class="muted">36 paires × 11 pondérations, dont les modèles seuls aux extrémités. Plusieurs pondérations aboutissent aux mêmes lots. Les combinaisons ont été examinées après le classement initial, ce qui favorise le surajustement.</p></section>
+<section><small>04 &nbsp; Décision</small><h2>Garder S00 comme témoin et surveiller le duo 80 / 20</h2>
+<p>Les cinq premiers blocs récompensent fortement deux anomalies du jeudi et du vendredi. Sur les trois derniers, ce phénomène s’affaiblit. La probabilité estimée par S04 que cet ancien effet soit actif est inférieure à 1 % à la dernière ouverture historique. Ce chiffre décrit un modèle à deux états, pas une certitude sur le marché futur.</p>
+<p>S06 termine sans perte sur les 239 départs hebdomadaires, mais son Sharpe moyen récent vaut 1,96 contre 2,66 pour S00. S07 obtient le meilleur résultat sur le dernier bloc seul. S05 échoue au test de résistance.</p>
+<p>Le duo S00 à 80 % et S01 à 20 % clôture 95 trades sur le dernier bloc, avec un gain de 3,58 % et un repli maximal de 0,47 %. Sa médiane sur huit blocs est inférieure à celle de S00. Il perd sur 5 départs hebdomadaires, contre 4 pour S00.</p>
+<p class="note">Avec 4 000 rééchantillonnages appariés par semaines, l’écart de Sharpe moyen récent du duo face à S00 va de −0,03 à +0,43 entre les quantiles 2,5 % et 97,5 %. Le gain reste incertain. L’historique a servi à la conception et à la sélection des règles. Aucun bloc ne constitue un test final indépendant.</p>
+<p>Les signaux utilisent les informations disponibles à l’ouverture. Les modèles statistiques mettent à jour leurs paramètres après les observations. Le score de qualification dépend aussi des autres équipes. Ce Practice n’est pas noté.</p>
+<a href="resultats/classement.csv">Classement CSV</a> · <a href="resultats/duos.csv">Toutes les paires</a> · <a href="resultats/tests.txt">Contrôles</a> · <a href="../Rapport.html">Étude initiale</a></section>
+<footer>Fat Fingers • Données historiques synthétiques du Practice S01 • Comparaison hors ligne, aucune opération sur le compte.</footer></main>
+<script>
+const data=__PAYLOAD__;
+const $=id=>document.getElementById(id),fmt=x=>Number(x).toFixed(2).replace('.',','),pct=x=>fmt(x)+' %';
+const name=k=>k.toUpperCase()+' · '+data.info[k].name;
+const metrics=pairs=>pairs.map(([label,value])=>'<div>'+label+'<b class="metric">'+value+'</b></div>').join('');
+let selected='s06';
+function rank(){
+ const field=$('sort').value, sign=['worst_dd','rolling_negative'].includes(field)?1:-1;
+ const order=[...data.ranks].sort((a,b)=>(b.eligible-a.eligible)||sign*(a[field]-b[field])||b.recent-a.recent);
+ $('ranking').innerHTML=order.map(r=>'<tr class="'+(r.code===selected?'active':'')+'"><td><button data-code="'+r.code+'">'+name(r.code)+'</button>'+(r.eligible?'':' <span class="bad">exclu</span>')+'</td>'+[fmt(r.median),fmt(r.recent),fmt(r.stress),fmt(r.last),pct(r.worst_dd),r.min_trades,r.rolling_negative].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+function focusModel(k){
+ selected=k;rank();
+ const info=data.info[k],rows=data.normal.filter(r=>r.code===k),base=data.normal.filter(r=>r.code==='s00'),ci=data.ci[k],last=rows[7];
+ $('title').textContent=name(k);$('how').textContent=info.how;
+ $('limit').textContent=info.limit+' Écart de Sharpe moyen récent face à S00, intervalle empirique de 95 % de '+fmt(ci.d025)+' à '+fmt(ci.d975)+'.';
+ $('links').innerHTML='<a href="'+info.folder+'/modele.py">Code Python</a> · <a href="'+info.folder+'/backtests.csv">Backtests</a> · <a href="'+info.folder+'/rejeu.csv">Dernier bloc</a>';
+ $('fields').innerHTML=metrics([['Gain net final',pct(last.return_pct)],['Repli du dernier bloc',pct(last.drawdown_pct)],['Trades du dernier bloc',last.completed],['Corrélation récente à S00',fmt(data.corr.s00[k])]]);
+ $('detail').innerHTML=rows.map(r=>'<tr>'+[r.start,r.end,fmt(r.sr),pct(r.return_pct),pct(r.drawdown_pct),r.completed,pct(r.hit_pct),fmt(r.fees_usd)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ const Y=v=>217-v*14;
+ let svg='<rect x="589" width="365" y="12" height="245" fill="#eef5fb"/><g font-family="system-ui" font-size="13" fill="#426179">';
+ for(let i=-2;i<=12;i+=2)svg+='<path d="M37 '+Y(i)+'H950" stroke="'+(i===0?'#547086':'#dce4ec')+'"/><text x="6" y="'+(Y(i)+4)+'">'+i+'</text>';
+ rows.forEach((r,i)=>{
+  const x=87+114*i,v=r.sr;
+  svg+='<rect x="'+(x-25)+'" y="'+Math.min(217,Y(v))+'" width="50" height="'+Math.abs(14*v)+'" rx="3" fill="'+(v>=0?'#00796c':'#b94332')+'"/><text text-anchor="middle" x="'+x+'" y="'+(Y(v)+(v<0?16:-8))+'">'+fmt(v)+'</text><text x="'+x+'" y="270" text-anchor="middle">'+r.start.slice(0,7)+'</text>';
+  svg+='<path stroke="#e29432" stroke-width="4" d="M'+(x-31)+' '+Y(base[i].sr)+'h62"/>';
+ });
+ $('chart').innerHTML=svg+'<text x="42" y="293">Sharpe brut par bloc · date de départ</text><text x="470" y="293" fill="#a55200">Trait orange = S00</text><text x="700" y="293">Fond bleu = blocs récents</text></g>';
+}
+function mix(){
+ const a=$('a').value,b=$('b').value,w=Number($('weight').value);
+ $('ratio').textContent=w+' % A   /   '+(100-w)+' % B';
+ if(a===b){$('mix').innerHTML='';$('pairnote').textContent='Choisis deux stratégies différentes.';return}
+ const r=data.pairs.find(q=>(q.a===a&&q.b===b&&q.weight_a===w)||(q.a===b&&q.b===a&&q.weight_a===100-w));
+ $('mix').innerHTML=metrics([['Médiane',fmt(r.median)],['Récent',fmt(r.recent)],['Stress',fmt(r.stress)],['Dernier Sharpe',fmt(r.last)],['Gain du dernier bloc',pct(r.last_pct)]]);
+ $('pairnote').textContent='Corrélation horaire récente de '+fmt(data.corr[a][b])+'. Sur huit blocs, '+r.positive+' positifs, '+r.minimum+' trades au minimum et un repli maximal de '+pct(r.worst_dd)+'. '+(r.minimum>=8&&r.stress>0?'Les deux seuils sont respectés.':'Au moins un seuil est manqué.');
+}
+for(const id of ['a','b']){
+ $(id).innerHTML=Object.keys(data.info).map(k=>'<option value="'+k+'">'+name(k)+'</option>').join('');
+ $(id).value=id==='a'?'s00':'s01';$(id).onchange=mix
+}
+$('weight').oninput=mix;$('sort').onchange=rank;
+$('ranking').onclick=e=>{if(e.target.dataset.code){focusModel(e.target.dataset.code);$('focus').scrollIntoView({behavior:'smooth'})}};
+focusModel(selected);mix();
+</script></body></html>
