@@ -1,8 +1,14 @@
-# muniQuant Practice Lab · Fat Fingers
+# Fat Fingers · Laboratoire muniQuant V5
 
-Recherche quantitative indépendante sur le Practice S01 du Munich Quant Championship 2026/27. **[Bot.py](Bot.py)** est le point d’entrée actuel. La V4 combine les avis de plusieurs modèles dans une seule position et suit 25 portefeuilles virtuels. Le mode par défaut fonctionne hors ligne.
+Recherche quantitative indépendante sur le Practice S01 du Munich Quant Championship 2026/27. **[Bot.py](Bot.py)** reste le seul lanceur. Ajouter `--v5` en premier argument pour comparer 201 configurations et suivre leurs portefeuilles virtuels. Sans cet argument, le lanceur conserve le comportement de la V4.
 
-[Guide PDF](docs/Explications.pdf) · [Résultats et limites de la V4](reactif/V4.md) · [Anciens bots, S00 à S17 et V1 à V3](docs/Versions.md) · [Télécharger le code](https://github.com/julienruiz75/muniquant-practice-lab/archive/refs/heads/main.zip)
+[Guide PDF](docs/Explications.pdf) · [Étude V5](docs/V5.md) · [Résultats V4](reactif/V4.md) · [Anciennes versions](docs/Versions.md) · [Télécharger le projet](https://github.com/julienruiz75/muniquant-practice-lab/archive/refs/heads/main.zip)
+
+![Sharpe moyen des simulations standard et sous stress](docs/Sharpe_V5.svg)
+
+**Pour explorer sans installer Python**, télécharger le [tableau interactif V5](https://raw.githubusercontent.com/julienruiz75/muniquant-practice-lab/main/docs/Rapport_V5.html) et l’ouvrir dans un navigateur. Il est également inclus sous `docs/Rapport_V5.html` dans le ZIP du projet. Les résultats sont agrégés. Aucun accès au compte n’est nécessaire.
+
+**Décision sur le Practice.** Garder un pilote unique. La candidate Calendrier et rang réduit le pire recul de 0,68 % à 0,53 % par rapport à Duo, avec un rendement moyen inférieur. Son avance de Sharpe demeure incertaine. Le choix glissant tombe à 0,95 sur les trois blocs de contrôle. Duo reste donc le réglage de départ en V5.
 
 ## Démarrage en local
 
@@ -17,6 +23,22 @@ $zip = "$HOME\Downloads\muniquant_qualifier_history_practice_s01.zip"
 & $py Bot.py
 ```
 
+### Explorer la V5
+
+Une fois le Practice initialisé par les commandes précédentes, tester la V5 avec les mêmes données. Le tableau HTML est généré sous `reactif/resultats/v5/`.
+
+```powershell
+& $py Bot.py --v5 --analyser
+& $py Bot.py --v5
+& $py Bot.py --v5 --mode calendar_bp_rank_w6_s18_f5
+& $py Bot.py --v5 --mode calendar_bp+revert+band_15
+& $py Bot.py --v5 --liste
+```
+
+Pour analyser directement un autre ZIP, utiliser `& $py Bot.py --v5 $zip --analyser` puis `& $py Bot.py --v5 $zip`. Les résultats sont isolés par empreinte dans `reactif/prive/`. Tous ces exemples sont hors ligne. La V5 conserve le choix automatique sous `--mode auto` à titre expérimental. Les [méthodes, paramètres, scénarios multi-bots et commandes de connexion](docs/V5.md) sont détaillés dans le guide.
+
+### Rejouer la V4
+
 La première analyse contrôle les trois CSV de prix et d’annonces, recalcule les scénarios et imprime le chemin du rapport HTML autonome. Elle n’exécute aucun fichier Python de l’archive. Le ZIP du Practice reconnu par ses empreintes initialise aussi les anciennes versions. Pour un autre round compatible, remplacer le chemin de `$zip` et le préciser **à chaque commande**, y compris au rejeu.
 
 ```powershell
@@ -28,7 +50,7 @@ La première analyse contrôle les trois CSV de prix et d’annonces, recalcule 
 
 Les commandes ci-dessus ne nécessitent ni clé ni client officiel. Sans argument, le lanceur revient au Practice initialisé. Les résultats du Practice sont sous `reactif/resultats/desk/`. Les autres historiques sont séparés par empreinte dans `reactif/prive/`. Après une modification de code ou de données, recalculer la validation.
 
-## Quel mode comparer ?
+## Quel mode V4 comparer ?
 
 | Mode | Décision | Limite principale |
 |---|---|---|
@@ -59,7 +81,7 @@ Le pilote vérifie l’horloge, l’exposition, les limites et les confirmations
 
 ## Vérification et repères
 
-Après l’analyse V4 du ZIP Practice officiel, depuis la racine du dépôt avec le même `$py`, lancer les tests suivants.
+Après les analyses V4 et V5 du Practice officiel, depuis la racine du dépôt avec le même `$py`, lancer les tests suivants.
 
 ```powershell
 & $py reactif/validation_v3.py
@@ -68,7 +90,8 @@ Après l’analyse V4 du ZIP Practice officiel, depuis la racine du dépôt avec
 
 Les tests d’intégration utilisent un transport HTTP simulé. Les cas qui nécessitent le client officiel sont ignorés s’il manque. Voir [le guide des versions](docs/Versions.md) pour reconstruire les comparateurs historiques et contrôler les références S17.
 
-- [Variables et apprentissage](reactif/desk/experts.py) · [Allocation](reactif/desk/allocation.py) · [Pilote](reactif/desk/bot.py)
+- [Signaux V5](reactif/v5/signals.py) · [Paramètres V5](reactif/v5/plans.py) · [Ordres simultanés](reactif/v5/ledger.py) · [Validation V5](reactif/v5/study.py) · [Pilote V5](reactif/v5/pilot.py)
+- [Variables V4](reactif/desk/experts.py) · [Allocation V4](reactif/desk/allocation.py) · [Pilote V4](reactif/desk/bot.py)
 - [Contrôles des données](reactif/donnees.py) · [Simulateur](reactif/competition.py) · [Validation](reactif/desk/study.py)
 - [Comparaison des architectures](reactif/desk/exchange.py) · [Attribution](reactif/desk/diagnostic.py) · [Rapport](reactif/desk/report.py)
 

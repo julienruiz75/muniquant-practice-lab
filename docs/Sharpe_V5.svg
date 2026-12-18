@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img">
+<title>Sharpe moyen des trois blocs de contrôle du Practice S01</title>
+<rect width="960" height="470" rx="18" fill="#102c40"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#fff">
+<text x="35" y="46" font-weight="700" font-size="26">Sharpe moyen sur les trois blocs de contrôle</text>
+<text x="35" y="76" font-size="16" fill="#c6dae4">Practice S01    /    510 séances historiques    /    1 million USD par bloc</text>
+<text x="35" y="116" fill="#74dfca" font-size="16">Standard · 2,5 pb par côté</text>
+<text x="358" y="116" fill="#ffbc85" font-size="16">Stress · 5 pb par côté et 1 h de retard</text>
+<text x="35" y="162" font-size="18">Calendrier et rang</text>
+<rect x="273" y="139" width="553.8" height="12" rx="4" fill="#74dfca"/>
+<text x="836.8" y="151" font-size="15" fill="#74dfca">2,61</text>
+<rect x="273" y="157" width="472.3" height="12" rx="4" fill="#ffbc85"/>
+<text x="755.3" y="169" font-size="15" fill="#ffbc85">2,23</text>
+<text x="35" y="211" font-size="18">Duo V4</text>
+<rect x="273" y="188" width="518.7" height="12" rx="4" fill="#74dfca"/>
+<text x="801.7" y="200" font-size="15" fill="#74dfca">2,45</text>
+<rect x="273" y="206" width="391.6" height="12" rx="4" fill="#ffbc85"/>
+<text x="674.6" y="218" font-size="15" fill="#ffbc85">1,85</text>
+<text x="35" y="260" font-size="18">Trio centralisé</text>
+<rect x="273" y="237" width="490.5" height="12" rx="4" fill="#74dfca"/>
+<text x="773.5" y="249" font-size="15" fill="#74dfca">2,31</text>
+<rect x="273" y="255" width="432.0" height="12" rx="4" fill="#ffbc85"/>
+<text x="715.0" y="267" font-size="15" fill="#ffbc85">2,04</text>
+<text x="35" y="309" font-size="18">Prix seul</text>
+<rect x="273" y="286" width="404.2" height="12" rx="4" fill="#74dfca"/>
+<text x="687.2" y="298" font-size="15" fill="#74dfca">1,91</text>
+<rect x="273" y="304" width="380.8" height="12" rx="4" fill="#ffbc85"/>
+<text x="663.8" y="316" font-size="15" fill="#ffbc85">1,80</text>
+<text x="35" y="358" font-size="18">Choix glissant</text>
+<rect x="273" y="335" width="201.7" height="12" rx="4" fill="#74dfca"/>
+<text x="484.7" y="347" font-size="15" fill="#74dfca">0,95</text>
+<rect x="273" y="353" width="93.9" height="12" rx="4" fill="#ffbc85"/>
+<text x="376.9" y="365" font-size="15" fill="#ffbc85">0,44</text>
+<text x="35" y="407" font-size="18">Choix fixé à l’avance</text>
+<rect x="273" y="384" width="174.5" height="12" rx="4" fill="#74dfca"/>
+<text x="457.5" y="396" font-size="15" fill="#74dfca">0,82</text>
+<rect x="273" y="402" width="115.8" height="12" rx="4" fill="#ffbc85"/>
+<text x="398.8" y="414" font-size="15" fill="#ffbc85">0,55</text>
+<text x="35" y="444" font-size="15" fill="#c6dae4">Les quatre premières lignes sont sélectionnées après lecture des résultats. Les deux autres simulent un choix antérieur.</text>
+</g></svg>

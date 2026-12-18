@@ -1,5 +1,6 @@
-"""Fat Fingers V4. Sans argument, rejoue le Practice localement et sans réseau."""
+"""Fat Fingers. Rejeu V4 sans argument, laboratoire V5 avec --v5."""
 import argparse
+import os
 from pathlib import Path
 import sys
 import zipfile
@@ -11,6 +12,12 @@ sys.path.insert(0, str(ENGINE))
 
 
 def main():
+    if sys.argv[1:2] == ["--v5"]:
+        for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+            os.environ[key] = "1"
+        from v5.cli import main as v5_main
+        del sys.argv[1]
+        return v5_main()
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("zip", type=Path, nargs="?", help="ZIP officiel du round")
     parser.add_argument("--mode", default="auto", help="auto, duo, structure_intra, rotation…")

@@ -15,6 +15,7 @@ __pycache__/
 *.token
 *.xlsx
 *.html
+!docs/Rapport_V5.html
 *.log
 *.json
 *.png
