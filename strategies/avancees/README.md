@@ -1,6 +1,6 @@
 # Practice S01 · deuxième étude
 
-[Comparatif des 18 stratégies et du duo](Comparatif.html) · [Détail S17](s17_garde/README.md) · [Écarts au duo](resultats/ecart_duo.csv)
+Comparatif des 18 stratégies et du duo (`Comparatif.html`) · [Détail S17](s17_garde/modele.py) · Écarts au duo (`resultats/ecart_duo.csv`)
 
 ## Lecture des résultats
 
@@ -39,4 +39,4 @@ Ces publications motivent les principes. Les variantes sont des adaptations au m
 
 ## Reproduction
 
-Dans ce dossier, lancer `python relancer.py` avec les dépendances du dossier parent. Les résultats CSV sont écrits dans [resultats](resultats) et dans chaque sous-dossier. Le rapport est prévu pour les données fixes du Practice S01. Pour un autre round, réévaluer les règles du marché, les dates, les paramètres et le texte du rapport.
+Dans ce dossier, lancer `python relancer.py` avec les dépendances du dossier parent. Les résultats CSV sont écrits dans le répertoire « resultats » et dans chaque sous-dossier. Le rapport est prévu pour les données fixes du Practice S01. Pour un autre round, réévaluer les règles du marché, les dates, les paramètres et le texte du rapport.

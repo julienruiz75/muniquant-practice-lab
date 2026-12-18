@@ -1,8 +1,8 @@
 # Comparer les stratégies du Practice S01
 
-**Nouvelle étude** · [Comparatif global des 18 stratégies et du duo 80/20](avancees/Comparatif.html) · [Méthodes et sources](avancees/README.md). Les résultats ci-dessous concernent la première étude.
+**Nouvelle étude** · Comparatif global des 18 stratégies et du duo 80/20 (`avancees/Comparatif.html`) · [Méthodes et sources](avancees/README.md). Les résultats ci-dessous concernent la première étude.
 
-Ouvrir **[Comparatif.html](Comparatif.html)** dans un navigateur. Aucun serveur requis. La page contient le classement, le détail des huit blocs par modèle et un simulateur de combinaisons par pas de 10 %. Les données viennent de l'entraînement, pas du premier challenge noté.
+Ouvrir **Comparatif.html (`Comparatif.html`)** dans un navigateur. Aucun serveur requis. La page contient le classement, le détail des huit blocs par modèle et un simulateur de combinaisons par pas de 10 %. Les données viennent de l'entraînement, pas du premier challenge noté.
 
 ## Comment décider
 
@@ -16,17 +16,17 @@ Chaque dossier contient le code du signal, une fiche de lecture, les 32 scénari
 
 | Dossier | Principe |
 |---|---|
-| [S00](s00_reference/README.md) | Règle de référence stocks et moyennes mobiles |
-| [S01](s01_retour_robuste/README.md) | Médianes, écarts interquartiles et volatilité |
-| [S02](s02_bayes/README.md) | Moyennes conditionnelles ramenées vers une moyenne commune |
-| [S03](s03_kalman/README.md) | Filtre de Kalman à coefficients variables |
-| [S04](s04_regimes/README.md) | Deux états cachés, probabilités calculées sans observation future |
-| [S05](s05_boosting/README.md) | Arbres de régression entraînés successivement sur les erreurs |
-| [S06](s06_experts/README.md) | Pondération dynamique de cinq stratégies virtuelles |
-| [S07](s07_risque/README.md) | Exposition modulée par la variance résiduelle |
-| [S08](s08_allocation/README.md) | Optimisation sous contraintes avec covariance régularisée |
+| [S00](s00_reference/modele.py) | Règle de référence stocks et moyennes mobiles |
+| [S01](s01_retour_robuste/modele.py) | Médianes, écarts interquartiles et volatilité |
+| [S02](s02_bayes/modele.py) | Moyennes conditionnelles ramenées vers une moyenne commune |
+| [S03](s03_kalman/modele.py) | Filtre de Kalman à coefficients variables |
+| [S04](s04_regimes/modele.py) | Deux états cachés, probabilités calculées sans observation future |
+| [S05](s05_boosting/modele.py) | Arbres de régression entraînés successivement sur les erreurs |
+| [S06](s06_experts/modele.py) | Pondération dynamique de cinq stratégies virtuelles |
+| [S07](s07_risque/modele.py) | Exposition modulée par la variance résiduelle |
+| [S08](s08_allocation/modele.py) | Optimisation sous contraintes avec covariance régularisée |
 
-Le [duo expérimental](duo_80_20/README.md) est une étude complémentaire. Les pondérations portent sur les lots proposés et une seule cible nette est exécutée par le simulateur. L’arrondi à l’entier le plus proche choisit l’entier pair en cas d’égalité. Deux bots distincts actifs simultanément ne reproduiraient pas nécessairement ces chiffres.
+Le [duo expérimental](duo_80_20/modele.py) est une étude complémentaire. Les pondérations portent sur les lots proposés et une seule cible nette est exécutée par le simulateur. L’arrondi à l’entier le plus proche choisit l’entier pair en cas d’égalité. Deux bots distincts actifs simultanément ne reproduiraient pas nécessairement ces chiffres.
 
 ## Protocole et limites
 
@@ -48,4 +48,4 @@ python relancer.py
 
 Le script exécute uniquement des tests historiques. Aucun programme ici ne démarre le challenge ni ne passe d'ordre. Seul le bot initial dans le dossier parent possède un mode connecté. Les modules de recherche se lancent via le comparateur, pas comme bots autonomes. Sur une autre machine, installer les dépendances avec `python -m pip install -r requirements.txt`.
 
-Les [résultats détaillés](resultats/) incluent les blocs, les fenêtres glissantes, les cibles quotidiennes, les rendements horaires du dernier bloc, les corrélations, les probabilités de régime, les intervalles appariés, les duos et les contrôles. Les commentaires et les titres du rapport sont écrits pour les données du Practice S01.
+Les résultats détaillés du répertoire « resultats » incluent les blocs, les fenêtres glissantes, les cibles quotidiennes, les rendements horaires du dernier bloc, les corrélations, les probabilités de régime, les intervalles appariés, les duos et les contrôles. Les commentaires et les titres du rapport sont écrits pour les données du Practice S01.

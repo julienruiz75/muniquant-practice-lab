@@ -6,6 +6,13 @@ __pycache__/
 *.csv
 *.zip
 *.pdf
+!docs/Explications.pdf
+*.jsonl
+*.gz
+**/prive/
+*.lock
+*.secrets
+*.token
 *.xlsx
 *.html
 *.log
